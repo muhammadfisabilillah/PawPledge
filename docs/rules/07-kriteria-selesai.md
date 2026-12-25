@@ -9,6 +9,7 @@ Sebuah job **belum selesai** walaupun "kodenya jalan di laptop saya" bila salah 
 ## Bukti & Loom
 - [ ] Ada bukti terverifikasi: metrik tercetak, screenshot, atau output run — disebut di PR/Issue
 - [ ] Temuan & keputusan disimpan ke Loom (`loom.remember`, tertaut file, confidence jujur)
+- [ ] Setiap temuan terbaca ulang oleh partner **tanpa bertanya ke penulis**: ada di Loom + dokumen/log repo + GitHub (Issue/commit ter-push), dengan format 4 baris di `03-cara-kerja-harian.md` (klaim, bukti angka/file, implikasi, confidence) — temuan lisan tidak dihitung
 - [ ] Entri `docs/DAILY_LOG.md` hari itu terisi (perkembangan + temuan + rencana besok)
 
 ## Kepatuhan (checklist anti-gagal — tempel di tiap PR)

@@ -19,6 +19,25 @@ Aturan inti roadmap: **tidak ada hari tanpa 1 perkembangan terverifikasi + 1 tem
 3. Commit + push / buka PR (`Closes #<issue>`); reviewer silang berdua.
 4. Tulis Issue untuk besok.
 
+## Aturan temuan: TIDAK ADA TEMUAN LISAN
+
+Temuan hanya dianggap ada bila **tercatat di tiga tempat yang bisa dibaca ulang partner tanpa bertanya ke penulis**:
+
+1. **Loom** — `loom.remember` dengan angka/bukti, tertaut file (`about`), confidence jujur. Ini ingatan mesinnya.
+2. **Dokumen/log di repo** — baris di `docs/DAILY_LOG.md` hari itu, dan bila temuan mengubah rencana: di dokumen terkait (PRD, EDA_FASE2, MONEY_FLOW).
+3. **GitHub** — komentar di Issue terkait dan/atau isi commit yang ter-push hari yang sama, supaya teman melihatnya tanpa membuka laptop penulis.
+
+Format satu temuan (4 baris, jangan lebih):
+
+```
+Temuan: <klaim satu kalimat>
+Bukti: <angka/output run + file/script>
+Implikasi: <keputusan/aksi berikutnya>
+Confidence: <0,0–1,0> (bila disimpan ke Loom)
+```
+
+Contoh buruk: "umur berpengaruh." Contoh benar: "Long-stay naik dari 37,0% (1 bln) ke 62,7% (7–24 bln) — bukti: rate_table AgeBin di `notebooks/02_eda_lanjutan.py`; implikiasi: Age numerik dipertahankan + clip 120 di fitur v1."
+
 ## Protokol Loom
 | Momen | Tool |
 |---|---|
