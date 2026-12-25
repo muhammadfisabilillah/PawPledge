@@ -8,6 +8,8 @@ Setup awal (25 Des 2026): struktur project, data lokal, stack Python siap, PRD v
 
 ## Dokumen kerja tim
 
+- `docs/rules/` — **konstitusi pengerjaan**: aturan lomba, ritme harian+Loom, batas backend/frontend, git/issue/PR, keamanan data, kriteria selesai. Urutan kebenaran: rules Kaggle > folder ini > PRD/money-flow > Loom > obrolan.
+
 - `docs/PRD.md` — rencana produk: masalah, fitur, spesifikasi ML, biaya
 - `docs/MONEY_FLOW.md` — FASE 1 FINAL: alur uang, tier sponsor RM, reason codes, batas simulasi
 - `docs/ROADMAP.md` — fase pengerjaan s.d. submit internal 23 Feb 2027
