@@ -2,7 +2,7 @@
 
 Dokumen ini adalah pecahan operasional dari `docs/ROADMAP.md`.
 **Aturan pakai:** kerjakan dari atas ke bawah mengikuti dependensi; centang hanya bila bukti di kolom "Selesai bila" sudah ada; setiap baris yang selesai menjadi GitHub Issue tersendiri saat fasenya dimulai.
-Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner (Cheva Satrio, @chevasatrio) · **MD** = modelling owner (orang ketiga) · **BD** = bertiga.
+Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner (Cheva Satrio, @chevasatrio) · **MD** = modelling owner (Fiandralazuart, @Fiandralazuart) · **BD** = bertiga.
 
 ---
 
