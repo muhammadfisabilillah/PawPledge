@@ -1,0 +1,26 @@
+# Competition data (do NOT commit/redistribute raw PetFinder data)
+*.zip
+data/raw/*
+!data/raw/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Model artifacts & outputs (regenerable)
+models/*
+!models/.gitkeep
+*.pkl
+*.joblib
+outputs/*
+!outputs/.gitkeep
+
+# Local tooling state
+.loom/
+.loom-server/
+
+# Secrets / local
+.env
+.streamlit/secrets.toml

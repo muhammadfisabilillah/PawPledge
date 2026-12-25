@@ -1,15 +1,62 @@
 # PawPledge
 
-Proyek sementara untuk PawPledge.
+Proyek hackathon **PetFinder.my - AI Fur Good** (Kaggle): sistem *digital fundraising* berbasis data science/ML yang membantu shelter & rescuer hewan menggalang dana secara online dan berkelanjutan.
 
-## Deskripsi
+## Status
 
-README sementara, akan diperbarui nanti.
+Setup awal (25 Des 2026): struktur project, data lokal, stack Python siap, PRD v0.1 & roadmap selesai. Berikutnya: finalisasi ide & money flow (Fase 1) — lihat `docs/ROADMAP.md`.
 
-## Kontribusi
+## Dokumen kerja tim
 
-Silakan buat issue atau pull request untuk kontribusi.
+- `docs/PRD.md` — rencana produk: masalah, fitur, spesifikasi ML, biaya
+- `docs/ROADMAP.md` — fase pengerjaan s.d. submit internal 23 Feb 2027
+- `docs/RULES_CHECKLIST.md` — checklist rules lomba agar tidak ada yang terlewat
+- Job dilempar lewat **GitHub Issues** (template di `.github/ISSUE_TEMPLATE/task.md`)
 
-## Lisensi
+## Setup (untuk tim)
 
-Tidak ada lisensi.
+Prasyarat: Python 3.12+ dan akun Kaggle.
+
+1. Clone repo ini, lalu masuk folder project.
+2. Install dependency:
+
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. Siapkan data **secara lokal** (jangan di-commit — sudah di-ignore `.gitignore`):
+   - Download `petfinder-ai-fur-good.zip` dari halaman Data kompetisi Kaggle (setelah menyetujui rules):  
+     https://www.kaggle.com/competitions/petfinder-ai-fur-good/data
+   - Taruh ZIP di root project, lalu ekstrak CSV-nya ke `data/raw/`:
+
+     ```powershell
+     python scripts/check_data.py
+     ```
+
+4. Verifikasi data terbaca:
+
+   ```powershell
+   python scripts/check_data.py
+   ```
+
+## Struktur
+
+```
+app/          # aplikasi demo (Streamlit, menyusul)
+data/raw/     # data kompetisi lokal (TIDAK di-commit)
+models/       # artefak model hasil training (TIDAK di-commit)
+notebooks/    # notebook EDA/modelling untuk submission Kaggle
+outputs/      # hasil analisis (TIDAK di-commit)
+scripts/      # skrip utilitas (cek data, training, dsb.)
+src/pawpledge/  # kode inti
+```
+
+## Aturan data penting
+
+- Data mentah PetFinder **tidak boleh disebar/di-upload ke repo publik** atau ditawarkan untuk diunduh.
+- Di demo cukup pakai subset data seperlunya dengan kredit ke PetFinder.my.
+- Pembayaran di demo bersifat sandbox/simulasI.
+
+## Stack
+
+Python 3.12 · pandas · numpy · scikit-learn · LightGBM · Streamlit

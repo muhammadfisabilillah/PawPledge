@@ -1,0 +1,83 @@
+# PawPledge — Roadmap Pengerjaan
+
+**Deadline resmi:** 28 Feb 2027, 23:59 UTC (= 1 Mar 2027, 06:59 WIB)
+**Target submit internal:** 23 Feb 2027 (buffer ±5 hari)
+**Tim:** 2 orang — Sebut saja **A** (data/model/notebook) dan **B** (app/deploy/submission). Isi nama & GitHub username di tabel bawah, lalu lempar job lewat GitHub Issues.
+
+| Peran | Nama | GitHub |
+|---|---|---|
+| A — Data/ML | TBD | TBD |
+| B — App/Admin | TBD | TBD |
+
+Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMPLATE/task.md`), dikerjakan di branch `feat/<singkat>`, selesai lewat Pull Request berisi `Closes #<nomor>`. A mereview pekerjaan B dan sebaliknya (kewajiban rules: tim harus bisa menjelaskan seluruh kode).
+
+---
+
+## Fase 0 — Fondasi ✅ (25 Des 2026)
+
+- [x] Repo, struktur folder, `.gitignore` (data mentah & ZIP tidak ter-commit)
+- [x] CSV diekstrak lokal ke `data/raw/`, stack Python terverifikasi jalan
+- [x] EDA awal (`notebooks/01_eda.py`): P(long-stay) 49,7%, fee RM0 84,5%
+- [x] PRD v0.1 + roadmap ini
+- [ ] **Berdua:** accept competition rules + bentuk tim yang sama di Kaggle (sebelum 21 Feb 2027)
+- [ ] Commit + push setup awal; tambahkan teman sebagai collaborator GitHub
+- [ ] Buat GitHub Issues Fase 1–3 dan assign
+
+## Fase 1 — Kunci ide & money flow (26–28 Des 2026)
+
+*Decision gate di akhir fase ini: ide tidak berubah setelah ini kecuali ada bukti kuat.*
+
+- [ ] Issue: finalkan persona & 1 halaman alur uang (siapa bayar → lewat apa → sampai ke rescuer)
+- [ ] Issue: finalkan daftar reason codes v1 (faktor yang ditampilkan ke donor)
+- [ ] Issue: tetapkan tier sponsor mikro (RM) terikat kebutuhan nyata
+- [ ] Cek silang tiap butir ke `docs/RULES_CHECKLIST.md`
+
+## Fase 2 — EDA penuh (29 Des–4 Jan)
+
+- [ ] Issue: EDA lanjutan — target, missing, outlier Age/Fee, distribusi per State/Breed
+- [ ] Issue: definisikan fitur tabular v1 + encoding (termasuk derivasi beban rescuer tanpa leakage)
+- [ ] Issue: analisis korelasi & hipotesis awal (Sterilized/Health/Vaccinated vs AdoptionSpeed)
+
+## Fase 3 — Modelling v1 + Notebook Kaggle (5–11 Jan)
+
+- [ ] Issue: pipeline training (GroupKFold per RescuerID) — baseline mayoritas + Logistic Regression
+- [ ] Issue: LightGBM + tuning ringan; bandingkan semua baseline dalam 1 tabel metrik
+- [ ] Issue: error analysis (per Type, Health, kelompok umur) + kalibrasi
+- [ ] Issue: notebook Kaggle v1 run end-to-end; draft writeup dimulai (bukan di akhir)
+
+## Fase 4 — Produk MVP (12–25 Jan)
+
+- [ ] Issue: app Streamlit — form input hewan baru → skor + label risiko (FR1)
+- [ ] Issue: reason codes di UI (FR2) + kartu sponsor & tier (FR3, checkout simulasi)
+- [ ] Issue: dashboard prioritas rescuer (FR4) + update progres sederhana (FR5)
+- [ ] Issue: guardrail anti-abuse dasar: validasi input, rate-limit demo, flag anomali (FR6)
+- [ ] Issue: checklist foto Pawpularity berlabel jujur (FR7, opsional bila waktu)
+- [ ] Issue: komponen biaya — hitung hosting+inferensi per 1.000 user vs potensi dana
+
+## Fase 5 — Polish & submission pack (26 Jan–15 Feb)
+
+- [ ] Issue: deploy demo persisten; tes dari incognito + jaringan lain + input baru acak
+- [ ] Issue: notebook final bersih (tanpa secret, tanpa data mentah untuk download)
+- [ ] Issue: writeup ≤1.500 kata (masalah, metode, validasi, biaya, limitasi, money flow)
+- [ ] Issue: skrip video → rekam walkthrough YouTube ≤3 menit (fokus kejelasan, bukan efek)
+- [ ] Issue: cover image + screenshot; repo publik bersih + `LICENSE` MIT + README final
+- [ ] Issue: dry-run penilaian — nilai produk sendiri dengan rubric 0–4 per kategori, perbaiki yang <3
+
+## Fase 6 — Buffer, submit, jaga demo (16–23 Feb internal → 28 Feb resmi)
+
+- [ ] Submit Writeup internal **23 Feb 2027** (sebelumnya boleh, boleh edit sampai deadline)
+- [ ] Pastikan 4 lampiran lengkap: Media Gallery, Notebook publik, Project Link, Writeup
+- [ ] Demo dijaga online & dihosting stabil **sepanjang penjurian s.d. 30 Apr 2027**
+- [ ] Siapkan paket kewajiban pemenang (just in case): training+inference code, deskripsi environment, weights model
+
+---
+
+## Checklist anti-gagal (tempel di setiap PR)
+
+- [ ] Tidak ada scraping/query PetFinder.my live
+- [ ] Tidak ada data mentah/foto dataset di repo atau bisa di-download dari demo
+- [ ] Tidak ada data/model eksternal berlisensi NC/akademik-saja
+- [ ] Tidak ada API key/password/secret di kode, notebook, atau writeup
+- [ ] Model benar-benar menggerakkan produk (bukan tempelan)
+- [ ] Demo bisa dites juri dengan input **baru**, bukan hanya data contoh
+- [ ] Biaya per 1.000 user sudah dihitung dan masuk akal
