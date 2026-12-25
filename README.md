@@ -31,10 +31,10 @@ Prasyarat: Python 3.12+ dan akun Kaggle.
 3. Siapkan data **secara lokal** (jangan di-commit — sudah di-ignore `.gitignore`):
    - Download `petfinder-ai-fur-good.zip` dari halaman Data kompetisi Kaggle (setelah menyetujui rules):  
      https://www.kaggle.com/competitions/petfinder-ai-fur-good/data
-   - Taruh ZIP di root project, lalu ekstrak CSV-nya ke `data/raw/`:
+   - Taruh ZIP di root project (jangan di-commit), lalu ekstrak CSV-nya (foto tidak di-ekstrak di tahap ini):
 
      ```powershell
-     python scripts/check_data.py
+     python scripts/extract_data.py
      ```
 
 4. Verifikasi data terbaca:
@@ -42,6 +42,14 @@ Prasyarat: Python 3.12+ dan akun Kaggle.
    ```powershell
    python scripts/check_data.py
    ```
+
+5. (Opsional, untuk Loom) Graph & memori tidak ikut Git — bangun milikmu sendiri dari repo:
+
+   ```powershell
+   loom setup
+   ```
+
+   Lalu baca `docs/LOOM_EXPORT.md` (ekspor memori tim) dan minta AI-mu menyimpannya dengan `loom.remember` agar graph lokalmu berisi memori yang sama. Ingestion kode/dokumen terjadi otomatis dari isi repo.
 
 ## Struktur
 
