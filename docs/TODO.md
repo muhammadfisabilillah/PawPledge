@@ -2,7 +2,7 @@
 
 Dokumen ini adalah pecahan operasional dari `docs/ROADMAP.md`.
 **Aturan pakai:** kerjakan dari atas ke bawah mengikuti dependensi; centang hanya bila bukti di kolom "Selesai bila" sudah ada; setiap baris yang selesai menjadi GitHub Issue tersendiri saat fasenya dimulai.
-Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner (teman tim) · **BD** = berdua.
+Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner (teman tim) · **MD** = modelling owner (orang ketiga) · **BD** = bertiga.
 
 ---
 
@@ -41,13 +41,15 @@ Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner
 
 | # | Todo | Owner | Depend on | Selesai bila |
 |---|---|---|---|---|
-| 3.1 | Modul fitur bersama `src/pawpledge/features.py` (encoding v1) dipakai notebook **dan** backend | BE | 2C | Modul terpakai di kedua tempat, tanpa duplikasi |
-| 3.2 | Pipeline + `GroupKFold` per RescuerID, target `P(AdoptionSpeed>=3)` | BE | 3.1 | Split QC: tidak ada RescuerID bocor antar fold |
-| 3.3 | Baseline: kelas mayoritas + Logistic Regression | BE | 3.2 | Tabel metrik baseline ter-output |
-| 3.4 | LightGBM + tuning ringan; bandingkan vs baseline dalam satu tabel (ROC-AUC, PR-AUC, F1) | BE | 3.3 | Tabel metrik final; model terbaik dipilih beralasan |
-| 3.5 | Error analysis: per Type, Health, kelompok umur; kalibrasi ringkas | BE | 3.4 | Grafik/tabel error + temuan masuk Loom |
-| 3.6 | Notebook Kaggle v1 run end-to-end (EDA → fitur → training → validasi → error) | BE | 3.4–3.5 | Re-run bersih tanpa error di Kaggle |
-| 3.7 | Export artefak: `models/model.pkl` + metadata fitur/encoding | BE | 3.4 | Backend bisa load artefak (cek Fase 4.1) |
+| 3.1 | Modul fitur bersama `src/pawpledge/features.py` (encoding v1) dipakai notebook **dan** backend | MD+BE | 2C | Modul terpakai di kedua tempat, tanpa duplikasi |
+| 3.2 | Pipeline + `GroupKFold` per RescuerID, target `P(AdoptionSpeed>=3)` | MD | 3.1 | Split QC: tidak ada RescuerID bocor antar fold |
+| 3.3 | Baseline: kelas mayoritas + Logistic Regression | MD | 3.2 | Tabel metrik baseline ter-output |
+| 3.4 | LightGBM + tuning ringan; bandingkan vs baseline dalam satu tabel (ROC-AUC, PR-AUC, F1) | MD | 3.3 | Tabel metrik final; model terbaik dipilih beralasan |
+| 3.5 | Error analysis: per Type, Health, kelompok umur; kalibrasi ringkas | MD | 3.4 | Grafik/tabel error + temuan masuk Loom |
+| 3.6 | Notebook Kaggle v1 run end-to-end (EDA → fitur → training → validasi → error) | MD | 3.4–3.5 | Re-run bersih tanpa error di Kaggle |
+| 3.7 | Export artefak: `models/model.pkl` + metadata fitur/encoding | MD | 3.4 | Backend bisa load artefak (cek Fase 4.1) |
+
+*MD = modelling owner (orang ketiga, latar robotika). Fitur v1 sudah beku di `docs/EDA_FASE2.md` — modelling owner tidak membuka ulang keputusan itu; keraguan soal fitur dibawa ke Issue, bukan diputuskan sendiri.*
 
 ## Fase 4 — Produk (setelah model v1 jalan)
 

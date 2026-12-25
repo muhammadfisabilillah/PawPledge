@@ -2,12 +2,13 @@
 
 **Deadline resmi:** 28 Feb 2027, 23:59 UTC (= 1 Mar 2027, 06:59 WIB)
 **Target submit internal:** 23 Feb 2027 (buffer ±5 hari)
-**Tim:** 2 orang — backend dipegang Muhammad Fisabilillah, frontend oleh teman tim (nama/GitHub menyusul di tabel bawah).
+**Tim:** 3 orang — backend dipegang Muhammad Fisabilillah, frontend oleh teman tim, modelling oleh orang ketiga (latar belakang robotika, terbiasa melatih model).
 
 | Peran | Nama | GitHub |
 |---|---|---|
-| Backend + modelling | Muhammad Fisabilillah | @muhammadfisabilillah |
+| Backend | Muhammad Fisabilillah | @muhammadfisabilillah |
 | Frontend | Teman tim (TBD) | TBD |
+| Modelling & Notebook | Orang ketiga (TBD) | TBD |
 
 Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMPLATE/task.md`), dikerjakan di branch `feat/<singkat>`, selesai lewat Pull Request berisi `Closes #<nomor>`. Saling mereview silang (kewajiban rules: tim harus bisa menjelaskan seluruh kode).
 
