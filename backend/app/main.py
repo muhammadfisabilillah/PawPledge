@@ -7,19 +7,25 @@ Kontrak API (FINAL Fase 1, lihat docs/MONEY_FLOW.md):
     GET  /health          -> status backend
     GET  /meta/options    -> enum label untuk dropdown frontend (sumber tunggal)
     POST /predict         -> skor risiko hewan baru (503 sampai model Fase 3 ada)
+    POST /sponsor         -> catat sponsor SIMULASI ke ledger in-memory demo
+    GET  /sponsors        -> daftar sponsor simulasi (filter ?pet_id=)
+    GET  /sponsors/{id}   -> satu catatan sponsor
 
 Field PetProfile identik dengan dictionary resmi Kaggle
 PetFinder.my Adoption Prediction.
 """
+import time
+import uuid
 from pathlib import Path
+from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "model.pkl"
 
-app = FastAPI(title="PawPledge API", version="0.2.0")
+app = FastAPI(title="PawPledge API", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -86,6 +92,54 @@ class PredictResponse(BaseModel):
     sponsor_need: str = Field(description="kebutuhan yang dibiayai tier tsb (simulasi)")
 
 
+# --- Ledger sponsor SIMULASI (demo) ------------------------------------------
+# In-memory saja: hilang saat server restart. Bukan uang nyata, bukan DB
+# produksi. Tujuan Fase 4B2: alur sponsor bisa diklik end-to-end oleh juri
+# dengan anti double-click (idempotency) + rate-limit dasar per IP.
+TIER_NEEDS: dict[int, str] = {
+    5: "Makanan & kebersihan dasar ±7 hari [simulasi]",
+    15: "Vaksinasi atau deworming [simulasi]",
+    30: "Paket perawatan lanjutan (kontrol/sterilisasi via rescuer-vet) [simulasi]",
+}
+
+
+class SponsorRequest(BaseModel):
+    pet_id: str = Field(min_length=1, max_length=120, description="ID profil hewan contoh/input baru")
+    pet_name: str | None = Field(default=None, max_length=120)
+    sponsor_name: str | None = Field(default=None, max_length=60)
+    tier_rm: Literal[5, 15, 30] = Field(description="tier final Fase 1")
+    need: str | None = Field(default=None, max_length=200, description="override teks kebutuhan; kosong = default tier")
+
+
+class SponsorRecord(BaseModel):
+    id: str
+    pet_id: str
+    pet_name: str | None
+    sponsor_name: str | None
+    tier_rm: int
+    need: str
+    status: str = "SIMULATED_PAID"
+    simulated: bool = True
+    idempotency_key: str | None
+    created_at: float
+
+
+_sponsors: dict[str, SponsorRecord] = {}
+_by_idempotency: dict[str, SponsorRecord] = {}
+_hits_by_ip: dict[str, list[float]] = {}
+RATE_LIMIT_PER_MIN = 30
+
+
+def _check_rate_limit(request: Request) -> None:
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    hits = [t for t in _hits_by_ip.get(ip, []) if now - t < 60]
+    if len(hits) >= RATE_LIMIT_PER_MIN:
+        raise HTTPException(status_code=429, detail="Terlalu banyak permintaan sponsor. Coba lagi semenit lagi.")
+    hits.append(now)
+    _hits_by_ip[ip] = hits
+
+
 def care_gap_codes(p: PetProfile) -> list[str]:
     """Care-gap deterministik dari profil (docs/MONEY_FLOW.md 5A). Tanpa model."""
     codes: list[str] = []
@@ -147,3 +201,45 @@ def predict(profile: PetProfile):
     # gabungkan faktor model dengan care_gap_codes(profile) di depan,
     # lalu isi sponsor_tier_rm dari recommend_tier(profile).
     raise HTTPException(status_code=501, detail="Inference belum diimplementasikan.")
+
+
+@app.post("/sponsor", response_model=SponsorRecord, status_code=201)
+def create_sponsor(
+    payload: SponsorRequest,
+    request: Request,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+):
+    """Catat sponsor SIMULASI. Header Idempotency-Key mencegah klik ganda dobel."""
+    _check_rate_limit(request)
+    if idempotency_key and idempotency_key in _by_idempotency:
+        return _by_idempotency[idempotency_key]
+    record = SponsorRecord(
+        id=uuid.uuid4().hex,
+        pet_id=payload.pet_id,
+        pet_name=payload.pet_name,
+        sponsor_name=payload.sponsor_name,
+        tier_rm=payload.tier_rm,
+        need=payload.need or TIER_NEEDS[payload.tier_rm],
+        idempotency_key=idempotency_key,
+        created_at=time.time(),
+    )
+    _sponsors[record.id] = record
+    if idempotency_key:
+        _by_idempotency[idempotency_key] = record
+    return record
+
+
+@app.get("/sponsors", response_model=list[SponsorRecord])
+def list_sponsors(pet_id: str | None = None) -> list[SponsorRecord]:
+    records = list(_sponsors.values())
+    if pet_id:
+        records = [r for r in records if r.pet_id == pet_id]
+    return records
+
+
+@app.get("/sponsors/{sponsor_id}", response_model=SponsorRecord)
+def get_sponsor(sponsor_id: str) -> SponsorRecord:
+    record = _sponsors.get(sponsor_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Catatan sponsor tidak ditemukan.")
+    return record

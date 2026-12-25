@@ -57,8 +57,8 @@ Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner
 | # | Todo | Selesai bila |
 |---|---|---|
 | 4B1 | Implementasi `POST /predict` nyata: load model, skor, label risiko, faktor model teratas digabung care-gap codes | Response sesuai kontrak `docs/MONEY_FLOW.md`, diuji input baru |
-| 4B2 | Ledger sponsor simulasi: `POST /sponsor` catat `{pet, tier, need}` + penanda kebutuhan terbiayai; idempotensi klik ganda | Transaksi demo tercatat, klik dua kali tidak dobel |
-| 4B3 | Guardrail: validasi ketat (enum), rate-limit demo, timeout ramah error | Input invalid → 422 rapi; beban dasar tertahan |
+| 4B2 | Ledger sponsor simulasi: `POST /sponsor` catat `{pet, tier, need}` + penanda kebutuhan terbiayai; idempotensi klik ganda | ✅ SELESAI 25 Des: ledger in-memory + Idempotency-Key teruji (replay = ID sama); penanda "kebutuhan terbiayai" menunggu daftar hewan contoh Fase 4F4 |
+| 4B3 | Guardrail: validasi ketat (enum), rate-limit demo, timeout ramah error | ◐ Parsial: validasi enum (422) + rate-limit `/sponsor` 30/mnt/IP sudah jalan; sisanya menyusul di 4B1 |
 | 4B4 | Deploy backend persisten (gratis) + keep-alive | URL publik menjawab `/health` dari jaringan lain |
 
 **Frontend (FE):**
