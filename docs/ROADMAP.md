@@ -2,14 +2,14 @@
 
 **Deadline resmi:** 28 Feb 2027, 23:59 UTC (= 1 Mar 2027, 06:59 WIB)
 **Target submit internal:** 23 Feb 2027 (buffer ±5 hari)
-**Tim:** 2 orang — Sebut saja **A** (data/model/notebook) dan **B** (app/deploy/submission). Isi nama & GitHub username di tabel bawah, lalu lempar job lewat GitHub Issues.
+**Tim:** 2 orang — backend dipegang Muhammad Fisabilillah, frontend oleh teman tim (nama/GitHub menyusul di tabel bawah).
 
 | Peran | Nama | GitHub |
 |---|---|---|
-| A — Data/ML | TBD | TBD |
-| B — App/Admin | TBD | TBD |
+| Backend + modelling | Muhammad Fisabilillah | @muhammadfisabilillah |
+| Frontend | Teman tim (TBD) | TBD |
 
-Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMPLATE/task.md`), dikerjakan di branch `feat/<singkat>`, selesai lewat Pull Request berisi `Closes #<nomor>`. A mereview pekerjaan B dan sebaliknya (kewajiban rules: tim harus bisa menjelaskan seluruh kode).
+Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMPLATE/task.md`), dikerjakan di branch `feat/<singkat>`, selesai lewat Pull Request berisi `Closes #<nomor>`. Saling mereview silang (kewajiban rules: tim harus bisa menjelaskan seluruh kode).
 
 ---
 
@@ -23,14 +23,16 @@ Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMP
 - [ ] Commit + push setup awal; tambahkan teman sebagai collaborator GitHub
 - [ ] Buat GitHub Issues Fase 1–3 dan assign
 
-## Fase 1 — Kunci ide & money flow (26–28 Des 2026)
+## Fase 1 — Kunci ide & money flow ✅ SELESAI 25 Des 2026 (dimajukan)
 
-*Decision gate di akhir fase ini: ide tidak berubah setelah ini kecuali ada bukti kuat.*
+*Decision gate lolos: ide dikunci di `docs/MONEY_FLOW.md`, tidak berubah setelah ini kecuali ada bukti kuat.*
 
-- [ ] Issue: finalkan persona & 1 halaman alur uang (siapa bayar → lewat apa → sampai ke rescuer)
-- [ ] Issue: finalkan daftar reason codes v1 (faktor yang ditampilkan ke donor)
-- [ ] Issue: tetapkan tier sponsor mikro (RM) terikat kebutuhan nyata
-- [ ] Cek silang tiap butir ke `docs/RULES_CHECKLIST.md`
+- [x] Finalkan persona & 1 halaman alur uang — `docs/MONEY_FLOW.md` §1–2 (Issue #1)
+- [x] Finalkan daftar reason codes v1 — `docs/MONEY_FLOW.md` §5 + `CARE_GAP_LABELS` di backend (Issue #2)
+- [x] Tetapkan tier sponsor mikro RM5/RM15/RM30 + aturan rekomendasinya (Issue #2)
+- [x] Kontrak backend FINAL: `PetProfile` = dictionary resmi Kaggle + `GET /meta/options` (backend/app/main.py)
+- [x] Cek silang tiap butir ke `docs/RULES_CHECKLIST.md` (simulasi jujur, tanpa data mentah, tanpa scraping)
+- [ ] Sisa administratif (di luar dokumen): berdua accept rules + tim Kaggle — Issue #3, sebelum 21 Feb 2027
 
 ## Fase 2 — EDA penuh (29 Des–4 Jan)
 

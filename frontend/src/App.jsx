@@ -90,6 +90,30 @@ export default function App() {
             <option value={3}>Tidak tahu</option>
           </select>
         </label>{" "}
+        <label>
+          Gender
+          <select value={form.gender} onChange={num("gender")}>
+            <option value={1}>Jantan</option>
+            <option value={2}>Betina</option>
+            <option value={3}>Campuran (grup)</option>
+          </select>
+        </label>{" "}
+        <label>
+          Deworm
+          <select value={form.dewormed} onChange={num("dewormed")}>
+            <option value={1}>Sudah</option>
+            <option value={2}>Belum</option>
+            <option value={3}>Tidak tahu</option>
+          </select>
+        </label>{" "}
+        <label>
+          Steril
+          <select value={form.sterilized} onChange={num("sterilized")}>
+            <option value={1}>Sudah</option>
+            <option value={2}>Belum</option>
+            <option value={3}>Tidak tahu</option>
+          </select>
+        </label>{" "}
         <button type="submit" disabled={loading}>
           {loading ? "Menghitung…" : "Hitung risiko & lihat paket sponsor"}
         </button>
