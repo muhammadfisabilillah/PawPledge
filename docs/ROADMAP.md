@@ -36,6 +36,8 @@ Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMP
 
 ## Fase 2 — EDA penuh (29 Des–4 Jan)
 
+> Pecahan job terperinci (owner, dependensi, bukti selesai) ada di `docs/TODO.md` bagian Fase 2. Issue GitHub dibuat per sub-job (2A/2B/2C) saat fase ini dimulai.
+
 - [ ] Issue: EDA lanjutan — target, missing, outlier Age/Fee, distribusi per State/Breed
 - [ ] Issue: definisikan fitur tabular v1 + encoding (termasuk derivasi beban rescuer tanpa leakage)
 - [ ] Issue: analisis korelasi & hipotesis awal (Sterilized/Health/Vaccinated vs AdoptionSpeed)
