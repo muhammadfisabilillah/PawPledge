@@ -50,4 +50,4 @@ Contoh buruk: "umur berpengaruh." Contoh benar: "Long-stay naik dari 37,0% (1 bl
 Memori Loom **tidak** menggantikan folder ini: bila temuan mengubah aturan, ubah foldernya via PR dulu (lihat README folder), lalu simpan memori barunya.
 
 ## Gate mingguan
-Nilai diri dengan rubric 0–4; tes demo incognito + input baru; perbarui hitungan biaya/1.000 user; review memori pending Loom; cek FAQ/discussion Kaggle untuk rules baru.
+Nilai diri dengan rubric 0–4; tes demo incognito + input baru; perbarui hitungan biaya/1.000 user; review memori pending Loom; **ekspor memori Loom terbaru ke `docs/LOOM_EXPORT.md` dan commit** (graph Loom lokal per mesin — jembatan resminya file itu); cek FAQ/discussion Kaggle untuk rules baru.

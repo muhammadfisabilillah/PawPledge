@@ -47,7 +47,6 @@ Kesimpulan: **model inti = prediksi risiko lama-tunggu dari data tabular** (siny
 | PetFinder.my (platform) | Biaya jalan nyaris nol, anti-abuse | Model classical ML, cache skor, guardrail anti-bot |
 
 ## 4. Fitur (MVP)
-
 ### Fungsional
 
 - **FR1 — Skor risiko live:** form input profil hewan baru → prediksi P(AdoptionSpeed ≥ 3) + label risiko (Rendah/Sedang/Tinggi). Juri wajib bisa mengetes input baru.
