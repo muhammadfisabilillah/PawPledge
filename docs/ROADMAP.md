@@ -7,7 +7,7 @@
 | Peran | Nama | GitHub |
 |---|---|---|
 | Backend | Muhammad Fisabilillah | @muhammadfisabilillah |
-| Frontend | Teman tim (TBD) | TBD |
+| Frontend | Cheva Satrio | @chevasatrio |
 | Modelling & Notebook | Orang ketiga (TBD) | TBD |
 
 Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMPLATE/task.md`), dikerjakan di branch `feat/<singkat>`, selesai lewat Pull Request berisi `Closes #<nomor>`. Saling mereview silang (kewajiban rules: tim harus bisa menjelaskan seluruh kode).
