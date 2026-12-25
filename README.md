@@ -11,6 +11,7 @@ Setup awal (25 Des 2026): struktur project, data lokal, stack Python siap, PRD v
 - `docs/PRD.md` — rencana produk: masalah, fitur, spesifikasi ML, biaya
 - `docs/ROADMAP.md` — fase pengerjaan s.d. submit internal 23 Feb 2027
 - `docs/RULES_CHECKLIST.md` — checklist rules lomba agar tidak ada yang terlewat
+- `docs/DAILY_LOG.md` — sistem kerja harian (Loom = ingatan tim) + log perkembangan & temuan
 - Job dilempar lewat **GitHub Issues** (template di `.github/ISSUE_TEMPLATE/task.md`)
 
 ## Setup (untuk tim)
