@@ -6,7 +6,9 @@ Owner: **BE** = backend owner (Muhammad Fisabilillah) · **FE** = frontend owner
 
 ---
 
-## Fase 2 — EDA lanjutan & freeze fitur v1  ← BERIKUTNYA
+## Fase 2 — EDA lanjutan & freeze fitur v1  ✅ SELESAI 25 Des 2026
+
+> Bukti: `notebooks/02_eda_lanjutan.py` (output 2A/2B) + `docs/EDA_FASE2.md` (ringkasan & freeze 2C). Issues #5, #6, #7 ditutup.
 
 ### 2A. EDA distribusi & kualitas data
 | # | Todo | Owner | Selesai bila |

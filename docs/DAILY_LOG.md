@@ -71,5 +71,6 @@ Aturan utama lomba ini: **tidak ada hari tanpa perkembangan terverifikasi dan ta
 - Loom: 6 memori awal ditanam & terverifikasi via `loom.search` (EDA, keputusan produk, rules kritis, target submit internal 23 Feb 2027, posisi Ollama).
 - Keputusan arsitektur: backend/frontend **dipisahkan** — FastAPI (Python) di `backend/` + React/Vite di `frontend/`; skeleton terverifikasi (frontend build sukses, backend `/health` OK, `/predict` 503 sesuai rencana pra-Fase 3). Streamlit dicabut.
 - **Fase 1 SELESAI clear (dimajukan dari 26–28 Des):** `docs/MONEY_FLOW.md` final — tier RM5/RM15/RM30 + aturan rekomendasi deterministik, reason codes v1 (care-gap + model menyusul), batas simulasi jujur. Peran dikunci: backend = Muhammad Fisabilillah, frontend = teman tim. Issues #1 & #2 ditutup; tersisa administratif Issue #3 (tim Kaggle).
-- Besok: Issue #1 (money flow) + #3 (tim Kaggle) — paralel berdua.
+- **Fase 2 SELESAI (dimajukan):** `notebooks/02_eda_lanjutan.py` + `docs/EDA_FASE2.md`. Temuan: sinyal umur dominan (37%→62,7%), vaksin/steril "Ya" justru long-stay lebih tinggi (dugaan confounding umur), PhotoAmt/Fee korelasi ~0, rescuer 1-listing 58,6% long-stay. Fitur v1 dibekukan (gate 2C) — Issues #5/#6/#7 ditutup.
+- Besok: Issue #3 (tim Kaggle, administratif berdua) + Fase 3.1–3.3 (modul fitur bersama, GroupKFold, baseline).
 - Skor rubric mandiri: DS — (belum modelling) / Impact — / UX — / Cost 3 (rencana US$0) / Video —.

@@ -67,7 +67,7 @@ Kesimpulan: **model inti = prediksi risiko lama-tunggu dari data tabular** (siny
 ## 5. Spesifikasi ML
 
 - **Target utama:** biner `P(AdoptionSpeed >= 3)` ("long-stay risk"). Target kelas-5 (0–4) sebagai analisis pendukung bila waktu cukup.
-- **Fitur v1:** tabular saja — Type, Breed1/2, Age, Gender, Color1-3, MaturitySize, FurLength, Vaccinated, Dewormed, Sterilized, Health, Fee, PhotoAmt, Quantity, State, RescuerID-derived (jumlah listing rescuer — dihitung dari data latih, bukan ID mentah sebagai fitur bebas).
+- **Fitur v1 (BEKU, Fase 2 — detail di `docs/EDA_FASE2.md`):** numerik Age (clip 120), Fee (`log1p` + flag nol), Quantity, PhotoAmt, VideoAmt; kategorikal one-hot Type, Gender, MaturitySize, FurLength, Vaccinated, Dewormed, Sterilized, Health, Color1–3, State; Breed1/2 dikelompokkan `OTHER` bila <50 listing di fold latih; turunan `rescuer_listing_count` dihitung **di dalam fold** (anti-leakage). Dikeluarkan v1: Name, Description/teks, PetID, RescuerID mentah.
 - **Validasi:** `GroupKFold` per `RescuerID` (anti-leakage: rescuer yang sama tidak boleh bocor antar train/test).
 - **Baseline wajib:** mayoritas kelas + Logistic Regression. **Model utama:** LightGBM. Laporkan keduanya.
 - **Metrik:** ROC-AUC, PR-AUC, F1, dan kalibrasi ringkas; **error analysis** per Type (anjing/kucing), Health, dan kelompok umur.

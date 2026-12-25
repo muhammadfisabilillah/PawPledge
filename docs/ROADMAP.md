@@ -34,13 +34,13 @@ Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMP
 - [x] Cek silang tiap butir ke `docs/RULES_CHECKLIST.md` (simulasi jujur, tanpa data mentah, tanpa scraping)
 - [ ] Sisa administratif (di luar dokumen): berdua accept rules + tim Kaggle — Issue #3, sebelum 21 Feb 2027
 
-## Fase 2 — EDA penuh (29 Des–4 Jan)
+## Fase 2 — EDA penuh ✅ SELESAI 25 Des 2026 (dimajukan)
 
-> Pecahan job terperinci (owner, dependensi, bukti selesai) ada di `docs/TODO.md` bagian Fase 2. Issue GitHub dibuat per sub-job (2A/2B/2C) saat fase ini dimulai.
+> Pecahan job terperinci ada di `docs/TODO.md` bagian Fase 2; ringkasan temuan & daftar fitur beku di `docs/EDA_FASE2.md`.
 
-- [ ] Issue: EDA lanjutan — target, missing, outlier Age/Fee, distribusi per State/Breed
-- [ ] Issue: definisikan fitur tabular v1 + encoding (termasuk derivasi beban rescuer tanpa leakage)
-- [ ] Issue: analisis korelasi & hipotesis awal (Sterilized/Health/Vaccinated vs AdoptionSpeed)
+- [x] 2A EDA distribusi & kualitas data (Issue #5) — `notebooks/02_eda_lanjutan.py`
+- [x] 2B Sinyal & fitur turunan, termasuk rencana anti-leakage rescuer (Issue #6)
+- [x] 2C Freeze fitur v1 + encoding (Issue #7) — gate lolos, lihat `docs/EDA_FASE2.md`
 
 ## Fase 3 — Modelling v1 + Notebook Kaggle (5–11 Jan)
 
