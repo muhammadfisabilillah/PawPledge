@@ -43,7 +43,8 @@ Prasyarat: Python 3.12+ dan akun Kaggle.
 ## Struktur
 
 ```
-app/          # aplikasi demo (Streamlit, menyusul)
+backend/      # API Python (FastAPI) yang me-serve model
+frontend/     # web React + Vite yang memanggil backend
 data/raw/     # data kompetisi lokal (TIDAK di-commit)
 models/       # artefak model hasil training (TIDAK di-commit)
 notebooks/    # notebook EDA/modelling untuk submission Kaggle
@@ -60,4 +61,4 @@ src/pawpledge/  # kode inti
 
 ## Stack
 
-Python 3.12 · pandas · numpy · scikit-learn · LightGBM · Streamlit
+Backend: Python 3.12 · FastAPI · LightGBM · scikit-learn — Frontend: React + Vite — Notebook: pandas · NumPy · Matplotlib

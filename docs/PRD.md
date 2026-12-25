@@ -77,7 +77,7 @@ Kesimpulan: **model inti = prediksi risiko lama-tunggu dari data tabular** (siny
 
 ## 6. Biaya (syarat menang Budget Deployment)
 
-- Hosting demo: tier gratis (Streamlit Community Cloud / static) ≈ **US$0–5/bln**.
+- Hosting demo: frontend statis (GitHub Pages/Netlify/Vercel) + backend FastAPI tier gratis ≈ **US$0–5/bln**.
 - Inferensi: LightGBM lokal, tanpa API berbayar ≈ **US$0 per 1.000 prediksi**.
 - Bandingkan dengan ekspektasi dana terkelola per 1.000 user di writeup (hitung dari tier sponsor) → tunjukkan margin positif besar.
 - Tanpa API berbayar = tanpa risiko runaway cost = tanpa perlu kredensial juri.
@@ -99,6 +99,18 @@ Kesimpulan: **model inti = prediksi risiko lama-tunggu dari data tabular** (siny
 | Functionality & UX | 20% | Input baru live, reason codes, checkout simulasi, edge-case aman |
 | Operating Cost & Margin | 10% | US$0 inferensi, hosting gratis, hitungan per 1.000 user |
 | Writeup & Demo Video | 10% | Cerita 3 menit: masalah → model → dampak → bukti |
+
+## 8b. Arsitektur & stack (diputuskan 25 Des 2026)
+
+Backend dan frontend **dipisahkan**:
+
+```
+frontend/ (React + Vite, JS)  --HTTP JSON-->  backend/ (FastAPI, Python)  -->  model LightGBM (models/model.pkl)
+```
+
+- Kontrak tunggal: `POST /predict` (profil hewan → skor + label + reason codes). Frontend tidak pernah menghitung skor sendiri.
+- Pipeline encoding backend wajib sama persis dengan notebook Kaggle (sumber kebenaran modelling).
+- Narasi LLM (Ollama) hanya lokal/offline; jalur publik deterministik agar biaya tetap ~US$0 dan demo tidak mati.
 
 ## 9. Risiko utama
 

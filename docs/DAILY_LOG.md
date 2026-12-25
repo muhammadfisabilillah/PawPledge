@@ -69,5 +69,6 @@ Aturan utama lomba ini: **tidak ada hari tanpa perkembangan terverifikasi dan ta
 - Bukti: CSV terverifikasi (Adoption train 14.993×24; Pawpularity train 9.912×14); stack jalan (LightGBM 4.7, Streamlit 1.69); commit `fcbeafb` ter-push; Issues #1–#4 terbuka.
 - Temuan: P(long-stay ≥3) = 49,7%; Fee RM0 = 84,5%; flag foto Pawpularity korelasi ~0 → keputusan: model inti tabular, foto hanya checklist. Ollama belum terinstall; RAM 15 GB cukup model kecil, tapi demo publik tetap template-deterministik.
 - Loom: 6 memori awal ditanam & terverifikasi via `loom.search` (EDA, keputusan produk, rules kritis, target submit internal 23 Feb 2027, posisi Ollama).
+- Keputusan arsitektur: backend/frontend **dipisahkan** — FastAPI (Python) di `backend/` + React/Vite di `frontend/`; skeleton terverifikasi (frontend build sukses, backend `/health` OK, `/predict` 503 sesuai rencana pra-Fase 3). Streamlit dicabut.
 - Besok: Issue #1 (money flow) + #3 (tim Kaggle) — paralel berdua.
 - Skor rubric mandiri: DS — (belum modelling) / Impact — / UX — / Cost 3 (rencana US$0) / Video —.

@@ -3,6 +3,10 @@
 data/raw/*
 !data/raw/.gitkeep
 
+# Node / frontend
+node_modules/
+frontend/dist/
+
 # Python
 .venv/
 __pycache__/

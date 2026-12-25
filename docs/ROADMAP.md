@@ -47,7 +47,8 @@ Aturan main berdua: setiap job = 1 GitHub Issue (template di `.github/ISSUE_TEMP
 
 ## Fase 4 — Produk MVP (12–25 Jan)
 
-- [ ] Issue: app Streamlit — form input hewan baru → skor + label risiko (FR1)
+- [ ] Issue: backend FastAPI `POST /predict` (skor + reason codes dari model notebook, FR1–FR2)
+- [ ] Issue: frontend React — form input hewan baru → tampil skor, label risiko, reason codes (FR1–FR2)
 - [ ] Issue: reason codes di UI (FR2) + kartu sponsor & tier (FR3, checkout simulasi)
 - [ ] Issue: dashboard prioritas rescuer (FR4) + update progres sederhana (FR5)
 - [ ] Issue: guardrail anti-abuse dasar: validasi input, rate-limit demo, flag anomali (FR6)
